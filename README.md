@@ -18,7 +18,7 @@ Dogcatcher2 detects Downstream-of-Gene (DoG) transcription by normalizing downst
 Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/Dogcatcher2.git
+git clone https://github.com/Senorelegans/Dogcatcher2.git
 cd Dogcatcher2
 ```
 
