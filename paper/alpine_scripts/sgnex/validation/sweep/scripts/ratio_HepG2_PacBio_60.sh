@@ -1,0 +1,41 @@
+#!/bin/bash
+#SBATCH --job-name=ratio_HepG2_PacBio_60
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=8
+#SBATCH --mem=32G
+#SBATCH --partition=amilan
+#SBATCH --qos=normal
+#SBATCH --output=/scratch/alpine/mame5141/sgnex/validation/sweep/ratio_HepG2_PacBio_60_%j.out
+#SBATCH --error=/scratch/alpine/mame5141/sgnex/validation/sweep/ratio_HepG2_PacBio_60_%j.err
+
+set -e
+export PATH="/curc/sw/install/R/4.4.0/bin:$PATH"
+export R_LIBS_USER="/projects/mame5141/software/R_libs/4.4.0"
+
+echo "── HepG2_PacBio — gene_body_ratio @ 60% ──"
+echo "Start: $(date)"
+
+mkdir -p "/scratch/alpine/mame5141/sgnex/validation/sweep/HepG2_PacBio_ratio_60pct"
+
+Rscript "/projects/mame5141/scripts/scriptsdogcatchermayo/Dogcatcher/DogcatcheR/dogcatcher.R" \
+  --bam "/scratch/alpine/mame5141/sgnex/aligned/HepG2_PacBio_aligned.bam" \
+  --gtf "/projects/mame5141/references/hg38/gencode_genes.gtf" \
+  --output_dir "/scratch/alpine/mame5141/sgnex/validation/sweep/HepG2_PacBio_ratio_60pct" \
+  --sample_name "HepG2_PacBio_ratio_60pct" \
+  --detector gene_body_ratio \
+  --coverage_pct .60 \
+  --threads 8
+
+# Append to summary
+CSV="/scratch/alpine/mame5141/sgnex/validation/sweep/HepG2_PacBio_ratio_60pct/HepG2_PacBio_ratio_60pct_results.csv"
+if [ -f "$CSV" ]; then
+  DOGS=$(grep -c ',DOG,' "$CSV" 2>/dev/null || echo 0)
+  POGS=$(grep -c ',POG,' "$CSV" 2>/dev/null || echo 0)
+  ADOGS=$(grep -c ',ADOG,' "$CSV" 2>/dev/null || echo 0)
+  APOGS=$(grep -c ',APOG,' "$CSV" 2>/dev/null || echo 0)
+  echo -e "HepG2_PacBio\tgene_body_ratio\t.60\t${DOGS}\t${POGS}\t${ADOGS}\t${APOGS}" >> "/scratch/alpine/mame5141/sgnex/validation/sweep/sweep_summary.tsv"
+  echo "DoGs=$DOGS  PoGs=$POGS  ADoGs=$ADOGS  APoGs=$APOGS"
+fi
+
+echo "Done: $(date)"

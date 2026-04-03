@@ -1,0 +1,2 @@
+sample	dog_id	type	chr	start	end	strand	gene_id	gene_name	gene_start	gene_end	length	global	intergenic_length
+synth_rep01_w100_sliding_window	POG_ENSG00000241592	POG	chr3	142954572	142960372	+	ENSG00000241592.1	ENSG00000241592	142960372	142960543	5800	FALSE	17835

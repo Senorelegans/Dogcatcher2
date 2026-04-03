@@ -1,0 +1,4 @@
+sample	dog_id	type	chr	start	end	strand	gene_id	gene_name	gene_start	gene_end	length	global	intergenic_length	read_in_gene_id	read_in_gene_name	read_in_ratio
+expr_10x_Aligned.sortedByCoord.out	DOG_RPIA	DOG	chr2	88750929	88755429	+	ENSG00000153574.9	RPIA	88691673	88750929	4500	FALSE	14878			
+expr_10x_Aligned.sortedByCoord.out	ADOG_RPIA	ADOG	chr2	88750929	88755929	+	ENSG00000153574.9	RPIA	88691673	88750929	5000	FALSE	14878			
+expr_10x_Aligned.sortedByCoord.out	ADOG_OXSM	ADOG	chr3	25794534	25799534	+	ENSG00000151093.8	OXSM	25782917	25794534	5000	FALSE	221135			

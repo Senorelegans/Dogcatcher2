@@ -1,0 +1,15 @@
+.DS_Store
+*.bam
+*.bam.bai
+*.bw
+*.bigwig
+*.gtf
+*.gtf.gz
+*.gtf.idx
+*.fastq.gz
+*.RData
+*.rds
+__pycache__/
+.Rhistory
+*.out
+*.err

@@ -1,0 +1,3 @@
+sample	dog_id	type	chr	start	end	strand	gene_id	gene_name	gene_start	gene_end	length	global	intergenic_length	read_in_gene_id	read_in_gene_name	read_in_ratio
+H1975_pct01	DOG_MT-ND6	DOG	chrM	7649	14149	-	ENSG00000198695.2	MT-ND6	14149	14673	6500	FALSE	6635			
+H1975_pct01	POG_MT-TS1	POG	chrM	7514	14014	-	ENSG00000210151.2	MT-TS1	7446	7514	6500	FALSE	6635			

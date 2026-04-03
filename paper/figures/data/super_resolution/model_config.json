@@ -1,0 +1,9 @@
+{
+  "n_bins": 155,
+  "exon_bins": 5,
+  "downstream_bins": 150,
+  "bin_size": 100,
+  "exon_bp": 500,
+  "downstream_bp": 15000,
+  "base_channels": 32
+}
