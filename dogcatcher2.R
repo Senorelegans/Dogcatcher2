@@ -823,7 +823,9 @@ find_dogs_and_pogs <- function(genes_gr, cov_rle, window_size, threshold,
         dog_start <- gene_end
         dog_end <- gene_end + dog_length
         next_gene_start <- if (i < n_genes) start(genes_gr)[i + 1] else NA
-        is_global <- !is.na(next_gene_start) && dog_end >= next_gene_start
+        # Scan length is floor(gap / window_size) * window_size, so a DoG that runs the
+        # full intergenic gap ends up to (window_size - 1) bp short of the next gene.
+        is_global <- !is.na(next_gene_start) && dog_end >= next_gene_start - window_size
 
         # Read-in gene info: if global DoG extends into next gene
         read_in_gene_id <- NA_character_
@@ -896,7 +898,9 @@ find_dogs_and_pogs <- function(genes_gr, cov_rle, window_size, threshold,
         pog_start <- gene_start - pog_length
         pog_end <- gene_start
         prev_gene_end <- if (i > 1) end(genes_gr)[i - 1] else NA
-        is_global <- !is.na(prev_gene_end) && pog_start <= prev_gene_end
+        # Scan length is floor(gap / window_size) * window_size, so a DoG that runs the
+        # full intergenic gap ends up to (window_size - 1) bp short of the next gene.
+        is_global <- !is.na(prev_gene_end) && pog_start <= prev_gene_end + window_size
 
         pogs_list[[length(pogs_list) + 1]] <- list(
           chr = chr_name,
@@ -974,7 +978,9 @@ find_dogs_and_pogs <- function(genes_gr, cov_rle, window_size, threshold,
         dog_start <- gene_start - dog_length
         dog_end <- gene_start
         prev_gene_end <- if (i > 1) end(genes_gr)[i - 1] else NA
-        is_global <- !is.na(prev_gene_end) && dog_start <= prev_gene_end
+        # Scan length is floor(gap / window_size) * window_size, so a DoG that runs the
+        # full intergenic gap ends up to (window_size - 1) bp short of the next gene.
+        is_global <- !is.na(prev_gene_end) && dog_start <= prev_gene_end + window_size
 
         # Read-in gene info for - strand: DoG extends LEFT into previous gene
         read_in_gene_id <- NA_character_
@@ -1046,7 +1052,9 @@ find_dogs_and_pogs <- function(genes_gr, cov_rle, window_size, threshold,
         pog_start <- gene_end
         pog_end <- gene_end + pog_length
         next_gene_start <- if (i < n_genes) start(genes_gr)[i + 1] else NA
-        is_global <- !is.na(next_gene_start) && pog_end >= next_gene_start
+        # Scan length is floor(gap / window_size) * window_size, so a DoG that runs the
+        # full intergenic gap ends up to (window_size - 1) bp short of the next gene.
+        is_global <- !is.na(next_gene_start) && pog_end >= next_gene_start - window_size
 
         pogs_list[[length(pogs_list) + 1]] <- list(
           chr = chr_name,
